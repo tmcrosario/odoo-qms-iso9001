@@ -348,12 +348,12 @@ topic_counts = self.env['tmc.document'].read_group(
 ```python
 from odoo.exceptions import UserError, ValidationError
 
-# From tmc.institutional_classifier
+# From tmc.classifier
 if year > datetime.today():
     raise UserError(_('Invalid period'))
 
 if newest and values['period'] < newest[0].period:
-    raise UserError(_('There is already a more recent nomenclator'))
+    raise UserError(_('There is already a more recent classifier'))
 
 # Validation example
 if record.date_end < record.date_start:
@@ -615,14 +615,14 @@ Organizational units or dependencies within the municipality.
 - `document_type_ids` - Allowed document types for this dependence
 - `document_topic_ids` - Available topics for this dependence
 - `system_ids` - Related systems
-- `in_actual_nomenclator` - Whether this dependence is in the current institutional
+- `in_current_classifier` - Whether this dependence is in the current institutional
   classifier
 
 **Key Features:**
 
 - Unique name constraint
 - Configurable document types and topics per dependence
-- Integration with institutional nomenclator system
+- Integration with institutional classifier system
 
 #### 3. `tmc.document_type`
 
@@ -649,24 +649,24 @@ Hierarchical topic/subject categorization system.
 - Main topics (no parent) and secondary topics (with parent)
 - Used for categorizing documents
 
-#### 5. `tmc.institutional_classifier`
+#### 5. `tmc.classifier`
 
-Institutional nomenclator for organizing dependencies by period.
+Institutional classifier for organizing dependencies by period.
 
 **Key Fields:**
 
-- `period` - Year of the nomenclator
-- `due_date` - When this nomenclator expires (empty for current)
+- `period` - Year of the classifier
+- `due_date` - When this classifier expires (empty for current)
 - `dependence_order_ids` - Ordered list of dependencies
 - `pdf` - Binary field for PDF document
 - `document_id` - Related document
 
 **Key Features:**
 
-- Only one "current" nomenclator (with no due_date) at a time
-- Automatically updates `in_actual_nomenclator` flag on dependencies
+- Only one "current" classifier (with no due_date) at a time
+- Automatically updates `in_current_classifier` flag on dependencies
 - Period validation (cannot be in the future)
-- Prevents duplicate current nomenclators
+- Prevents duplicate current classifiers
 
 #### 6. `tmc.employee`
 
