@@ -39,12 +39,3 @@ class EffectivenessCheck(models.Model):
                         "effectiveness check."
                     )
                 )
-
-    @api.constrains("expected_date", "verification_date")
-    def _check_dates(self):
-        for check in self:
-            if check.verification_date and check.expected_date:
-                if check.verification_date < check.expected_date:
-                    raise ValidationError(
-                        self.env._("Verification date must be after expected date")
-                    )

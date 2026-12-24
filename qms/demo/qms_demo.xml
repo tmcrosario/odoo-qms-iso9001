@@ -46,7 +46,7 @@
         <field name="state">available</field>
     </record>
 
-    <!-- Indicator + measurement (measurement_date >= expected_date). -->
+    <!-- Indicator + measurement. -->
     <record id="demo_ind_informes" model="qms.indicator">
         <field name="name">Informes entregados en termino (Demo)</field>
         <field name="number">1</field>
@@ -259,7 +259,7 @@
         <field name="state">disabled</field>
     </record>
 
-    <!-- Indicator measurements (measurement_date >= expected_date). -->
+    <!-- Indicator measurements. -->
     <record id="demo_meas_compras_1" model="qms.indicator.measurement">
         <field name="name">Medicion enero 2025 (Demo)</field>
         <field name="indicator_id" ref="demo_ind_compras" />
@@ -555,7 +555,7 @@
         <field name="state">draft</field>
     </record>
 
-    <!-- Goal measurements (measurement_date >= expected_date). -->
+    <!-- Goal measurements. -->
     <record id="demo_gm_capac" model="qms.goal.measurement">
         <field name="goal_id" ref="demo_goal_capacitacion" />
         <field name="name">Avance 1er semestre (Demo)</field>
@@ -628,8 +628,7 @@
         <field name="stage_id" ref="action_stage_open" />
     </record>
 
-    <!-- Effectiveness checks: closed ones need verification_date and
-         verification_date >= expected_date; pending needs neither. -->
+    <!-- Effectiveness checks: closed ones need verification_date. -->
     <record id="demo_ec_compras" model="qms.effectiveness_check">
         <field name="action_id" ref="demo_action_compras" />
         <field name="expected_date">2025-05-15</field>

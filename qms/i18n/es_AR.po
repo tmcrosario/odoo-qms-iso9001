@@ -1391,13 +1391,6 @@ msgid "Measurement Date"
 msgstr "Fecha de medición"
 
 #. module: qms
-#. odoo-python
-#: code:addons/qms/models/goal_measurement.py:0
-#: code:addons/qms/models/indicator_measurement.py:0
-msgid "Measurement date cannot be earlier than expected date"
-msgstr "La fecha de medición no puede ser anterior a la fecha esperada"
-
-#. module: qms
 #: model_terms:ir.ui.view,arch_db:qms.goal_view_form
 #: model_terms:ir.ui.view,arch_db:qms.indicator_view_form
 msgid "Measurements"
@@ -2203,12 +2196,6 @@ msgstr "Línea de verificación"
 #: model_terms:ir.ui.view,arch_db:qms.audit_view_form
 msgid "Verification List"
 msgstr "Lista de verificación"
-
-#. module: qms
-#. odoo-python
-#: code:addons/qms/models/effectiveness_check.py:0
-msgid "Verification date must be after expected date"
-msgstr "La fecha de verificación debe ser posterior a la fecha esperada"
 
 #. module: qms
 #: model:ir.model,name:qms.model_qms_version
