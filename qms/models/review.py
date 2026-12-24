@@ -30,5 +30,5 @@ class Review(models.Model):
     indicator_id = fields.Many2one(comodel_name="qms.indicator", ondelete="cascade")
 
     responsible_id = fields.Many2one(
-        comodel_name="qms.interested_party", required=True, ondelete="restrict"
+        comodel_name="qms.interested_party", ondelete="restrict"
     )
