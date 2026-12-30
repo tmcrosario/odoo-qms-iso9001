@@ -693,7 +693,6 @@ msgid "Document"
 msgstr "Documento"
 
 #. module: qms
-#: model:ir.actions.act_window,name:qms.document_action_view_tree
 #: model:ir.ui.menu,name:qms.document_menu
 msgid "Documents"
 msgstr "Documentos"
